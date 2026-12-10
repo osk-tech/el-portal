@@ -1,0 +1,173 @@
+{
+  "lang": "en",
+  "locale": "en_US",
+  "alt_locale": "es_GT",
+  "url": "https://elportalsemuc.com/en/",
+  "other_url": "../",
+  "other_lang": "es",
+  "other_label": "ES",
+  "other_aria": "Versión en español",
+  "meta": {
+    "title": "Hostal El Portal, 2 minutes from Semuc Champey",
+    "description": "Hostel on the Cahabón River, a 2-minute walk from Semuc Champey, Guatemala. Cabins, dorm, pool, restaurant and tours. Book on WhatsApp.",
+    "og": "Sleep in the jungle. Wake up at Semuc."
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "nav": "Main",
+    "home": "El Portal, home",
+    "menu": "Menu",
+    "close": "Close",
+    "prev": "Previous photo",
+    "next": "Next photo",
+    "viewer": "Photo viewer",
+    "photos": "More photos",
+    "prevq": "Previous review",
+    "nextq": "Next review",
+    "monkey": "Swing the monkey"
+  },
+  "nav": {
+    "rooms": "Sleep",
+    "tours": "Explore",
+    "photos": "Photos",
+    "map": "Getting here",
+    "book": "Book"
+  },
+  "hero": {
+    "title": "Sleep in the jungle. Wake up at Semuc.",
+    "text": "A hostel on the Cahabón River, a two-minute walk from the pools. From Q95 a night.",
+    "cta": "Check dates",
+    "art": "The Semuc Champey pools inside an orange ring, with a toucan and a monkey"
+  },
+  "book": {
+    "title": "When are you coming?",
+    "arrival": "Check-in",
+    "departure": "Check-out",
+    "guests": "Guests",
+    "room": "Room",
+    "any": "Not sure yet",
+    "submit": "Ask on WhatsApp",
+    "note": "WhatsApp opens with your message written. You confirm with the hostel, with no online payment."
+  },
+  "rooms": {
+    "title": "Sleep in the jungle",
+    "text": "Wooden cabins among the trees, with the river in the background.",
+    "night": "a night",
+    "book": "Book",
+    "note": "Starting prices per night, in Guatemalan quetzales. They can change by season.",
+    "suite": "Private Suite",
+    "suite_t": "Queen bed, a ceiling fan, your own bathroom and a terrace facing the jungle.",
+    "semi": "Semi-Private",
+    "semi_t": "Double bed, a fan and a garden view. The bathroom is shared.",
+    "dorm": "Dorm",
+    "dorm_t": "Your own bed, a shared bathroom and people to head out with tomorrow."
+  },
+  "tours": {
+    "title": "Wake up at Semuc",
+    "text": "Walk two minutes from your cabin and you are at the entrance. We arrange the tours from the hostel.",
+    "cta": "Ask about tours",
+    "alt": "Two travelers at the Semuc Champey lookout",
+    "a": "The pools and the lookout",
+    "a_t": "First the view from above. Then into the water.",
+    "b": "K'an Ba cave",
+    "b_t": "You swim through it with a candle in your hand.",
+    "c": "Tubing on the Cahabón",
+    "c_t": "Downriver, sitting in an inner tube.",
+    "d": "The ride from Lanquín",
+    "d_t": "We help with your transfer, both ways.",
+    "meaning": "In Q'eqchi', Semuc Champey means “where the river hides under the stones”."
+  },
+  "photos": {
+    "title": "And pool in the afternoon",
+    "zoom": "Enlarge",
+    "p1": "The pool and the restaurant",
+    "p2": "The pool by the river",
+    "p3": "Eating at the restaurant",
+    "p4": "Afternoon at the pool",
+    "p5": "The Cahabón from the balcony",
+    "p6": "Among the palms",
+    "p7": "Drinks on the terrace",
+    "p8": "A drink in the water",
+    "p9": "The hammock"
+  },
+  "rev": {
+    "title": "From people who have been",
+    "score": "Location: 9.4 out of 10 on Hostelworld",
+    "link": "See all 160 reviews (7.7 overall)",
+    "url": "https://www.hostelworld.com/hostels/p/275521/hostal-el-portal/",
+    "note": "Reviews translated from Spanish.",
+    "q1": "A wonderful place to rest, clean and very, very cozy. The whole staff welcomes you warmly.",
+    "w1": "Guest from Colombia, December 2025",
+    "q2": "Two minutes from the Semuc entrance, very comfortable. [...] All in all, a lovely place.",
+    "w2": "Antonella, Argentina, April 2026",
+    "q3": "Good accommodation, very well located for Semuc Champey, and peaceful [...] The service is excellent.",
+    "w3": "Sebastián S., Colombia, March 2025"
+  },
+  "map": {
+    "title": "Everything is a short walk away",
+    "text": "Tap the map to see what is nearby.",
+    "aria": "Illustrated map of the area",
+    "road": "to Lanquín, 9 km",
+    "google": "Open in Google Maps"
+  },
+  "info": {
+    "a": "Getting here",
+    "a_t": "It is 9 km of dirt road from Lanquín. Message us and we will arrange your ride.",
+    "b": "Times",
+    "b_t": "Check in from 1:00 pm and check out by 11:00 am.",
+    "c": "In your backpack",
+    "c_t": "Bug spray, a flashlight and sandals that can get wet."
+  },
+  "foot": {
+    "title": "See you in the jungle",
+    "cta": "Book on WhatsApp",
+    "office": "Office",
+    "mobile": "Mobile",
+    "rights": "All rights reserved."
+  },
+  "js": {
+    "errArrival": "Choose your check-in date.",
+    "errDeparture": "Check-out must be after check-in.",
+    "nights1": "1 night",
+    "nightsN": "{n} nights",
+    "scale": "Illustrated map, not to scale.",
+    "wa": {
+      "general": "Hi, I'd like to book a stay at Hostal El Portal.",
+      "info": "Hi, I'd like information about Hostal El Portal.",
+      "tours": "Hi, I'd like information about the tours at Hostal El Portal.",
+      "intro": "Hi, I'd like to check availability at Hostal El Portal:",
+      "room": "Room",
+      "arrival": "Check-in",
+      "departure": "Check-out",
+      "guests": "Guests",
+      "any": "Please recommend one"
+    },
+    "rooms": {
+      "suite": "Private Suite",
+      "semi": "Semi-Private",
+      "dorm": "Dorm"
+    },
+    "map": [
+      [
+        "El Portal",
+        "Cabins, pool and restaurant by the river. You sleep here."
+      ],
+      [
+        "The pools",
+        "Semuc Champey, a two-minute walk from your cabin."
+      ],
+      [
+        "K'an Ba cave",
+        "You swim through it with a candle. Five minutes away."
+      ],
+      [
+        "Tubing",
+        "Downriver in an inner tube. We arrange it from the hostel."
+      ],
+      [
+        "The lookout",
+        "The view of all the pools from above."
+      ]
+    ]
+  }
+}

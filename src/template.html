@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<!-- ARCHIVO GENERADO. Edita src/ y ejecuta: python3 build.py -->
+<html lang="{{lang}}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{meta.title}}</title>
+    <meta name="description" content="{{meta.description}}">
+    <link rel="canonical" href="{{url}}">
+    <link rel="alternate" hreflang="es" href="https://elportalsemuc.com/">
+    <link rel="alternate" hreflang="en" href="https://elportalsemuc.com/en/">
+    <link rel="alternate" hreflang="x-default" href="https://elportalsemuc.com/">
+    <meta name="theme-color" content="#006130">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{url}}">
+    <meta property="og:locale" content="{{locale}}">
+    <meta property="og:locale:alternate" content="{{alt_locale}}">
+    <meta property="og:site_name" content="Hostal El Portal">
+    <meta property="og:title" content="{{meta.title}}">
+    <meta property="og:description" content="{{meta.og}}">
+    <meta property="og:image" content="https://elportalsemuc.com/assets/front/portal1.webp">
+    <meta property="og:image:width" content="1400">
+    <meta property="og:image:height" content="1050">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Shrikhand&display=swap">
+    <link rel="stylesheet" href="{{base}}style.css?v={{version}}">
+    <link rel="icon" href="{{base}}assets/ico/logoportal.ico" sizes="any">
+    <link rel="apple-touch-icon" href="{{base}}assets/branding/logoportal.png">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org", "@type": "Hostel", "name": "Hostal El Portal", "alternateName": "El Portal de Champey",
+        "description": "{{meta.description}}", "url": "{{url}}",
+        "image": "https://elportalsemuc.com/assets/front/portal1.webp",
+        "telephone": "+50240917878", "email": "admonelportaldechampey@gmail.com", "priceRange": "Q95 - Q350",
+        "checkinTime": "13:00", "checkoutTime": "11:00",
+        "address": { "@type": "PostalAddress", "streetAddress": "Entrada a Semuc Champey", "addressLocality": "Lanquín", "addressRegion": "Alta Verapaz", "addressCountry": "GT" },
+        "geo": { "@type": "GeoCoordinates", "latitude": 15.53677, "longitude": -89.95451 },
+        "sameAs": ["https://www.instagram.com/hostalelportaldechampey/", "https://www.facebook.com/ElPortalDeSemucChampey/"]
+    }
+    </script>
+</head>
+<body>
+<a class="skip" href="#contenido">{{a11y.skip}}</a>
+{{>defs}}
+
+<!-- Portada -->
+<div class="hero" id="inicio">
+    {{>hojas}}
+    <header class="top">
+        <a class="marca" href="#inicio" aria-label="{{a11y.home}}">El Portal</a>
+        <nav class="nav" aria-label="{{a11y.nav}}">
+            <a href="#cuartos">{{nav.rooms}}</a><a href="#explorar">{{nav.tours}}</a><a href="#fotos">{{nav.photos}}</a><a href="#mapa-seccion">{{nav.map}}</a>
+        </nav>
+        <a class="idioma" href="{{other_url}}" hreflang="{{other_lang}}" lang="{{other_lang}}" aria-label="{{other_aria}}">{{other_label}}</a>
+        <details class="menu"><summary>{{a11y.menu}}</summary><div>
+            <a href="#cuartos">{{nav.rooms}}</a><a href="#explorar">{{nav.tours}}</a><a href="#fotos">{{nav.photos}}</a><a href="#mapa-seccion">{{nav.map}}</a>
+        </div></details>
+    </header>
+    <div class="hero-in" id="contenido" tabindex="-1">
+        <div class="hero-t">
+            <h1>{{hero.title}}</h1>
+            <p>{{hero.text}}</p>
+            <a class="btn" href="#reservar">{{hero.cta}}</a>
+        </div>
+        <div class="hero-e">{{>hero}}</div>
+    </div>
+</div>
+
+<main>
+<!-- Reserva -->
+<div class="huipil" aria-hidden="true"></div>
+<section class="reserva" id="reservar" aria-labelledby="t-reserva">
+    <form class="ancho" data-booking novalidate>
+        <h2 id="t-reserva">{{book.title}}</h2>
+        <div class="campos">
+            <label>{{book.arrival}}<input type="date" name="arrival" id="f-arrival"></label>
+            <label>{{book.departure}}<input type="date" name="departure" id="f-departure"></label>
+            <label>{{book.guests}}<select name="guests" id="f-guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select></label>
+            <label>{{book.room}}<select name="room" id="f-room"><option value="any">{{book.any}}</option><option value="suite">{{rooms.suite}}, Q350</option><option value="semi">{{rooms.semi}}, Q325</option><option value="dorm">{{rooms.dorm}}, Q95</option></select></label>
+            <button class="btn" type="submit">{{book.submit}}</button>
+        </div>
+        <p class="error" data-feedback role="status"></p>
+        <p>{{book.note}}</p>
+    </form>
+</section>
+
+<div class="huipil" aria-hidden="true"></div>
+
+<!-- Noche: habitaciones -->
+<section class="noche" id="dormir" aria-labelledby="t-noche">
+    <div class="noche-cielo" data-cielo><div class="escena">
+        <div class="cielo-ocaso"></div><div class="cielo-noche"></div>
+        {{>noche}}
+        <div class="bichos" data-bichos="26" aria-hidden="true"></div>
+        <div class="ancho"><h2 id="t-noche">{{rooms.title}}</h2><p>{{rooms.text}}</p></div>
+    </div></div>
+    <div class="bichos bichos-b" data-bichos="26" aria-hidden="true"></div>
+    <div class="ancho cuartos" id="cuartos" data-rooms>
+        <div class="lista" role="tablist" aria-label="{{rooms.title}}">
+            <button type="button" role="tab" id="tab-suite" aria-controls="suite" aria-selected="true"><span>{{rooms.suite}}</span><b>Q350</b></button>
+            <button type="button" role="tab" id="tab-semi" aria-controls="semi" aria-selected="false"><span>{{rooms.semi}}</span><b>Q325</b></button>
+            <button type="button" role="tab" id="tab-dorm" aria-controls="dorm" aria-selected="false"><span>{{rooms.dorm}}</span><b>Q95</b></button>
+        </div>
+        {{>cabanas}}
+        <article class="cuarto" id="suite" role="tabpanel" aria-labelledby="tab-suite">
+            <img data-build class="gr" src="privada/privfront.webp" alt="{{rooms.suite}}" sizes="(max-width: 820px) 100vw, 58vw">
+            <div class="minis" role="group" aria-label="{{a11y.photos}}">
+                <button type="button" aria-pressed="true" data-full="privada/privfront"><img data-build="thumb" src="privada/privfront.webp" alt="{{rooms.suite}} 1"></button>
+                <button type="button" aria-pressed="false" data-full="privada/priv1"><img data-build="thumb" src="privada/priv1.webp" alt="{{rooms.suite}} 2"></button>
+                <button type="button" aria-pressed="false" data-full="privada/priv2"><img data-build="thumb" src="privada/priv2.webp" alt="{{rooms.suite}} 3"></button>
+                <button type="button" aria-pressed="false" data-full="privada/privada2"><img data-build="thumb" src="privada/privada2.webp" alt="{{rooms.suite}} 4"></button>
+                <button type="button" aria-pressed="false" data-full="privada/privada3"><img data-build="thumb" src="privada/privada3.webp" alt="{{rooms.suite}} 5"></button>
+            </div>
+            <p>{{rooms.suite_t}}</p><a class="btn" href="#reservar" data-book-room="suite">{{rooms.book}} {{rooms.suite}}</a>
+        </article>
+        <article class="cuarto" id="semi" role="tabpanel" aria-labelledby="tab-semi">
+            <img data-build class="gr" src="semi/front.webp" alt="{{rooms.semi}}" sizes="(max-width: 820px) 100vw, 58vw">
+            <div class="minis" role="group" aria-label="{{a11y.photos}}">
+                <button type="button" aria-pressed="true" data-full="semi/front"><img data-build="thumb" src="semi/front.webp" alt="{{rooms.semi}} 1"></button>
+                <button type="button" aria-pressed="false" data-full="semi/semidoble"><img data-build="thumb" src="semi/semidoble.webp" alt="{{rooms.semi}} 2"></button>
+                <button type="button" aria-pressed="false" data-full="semi/semipriv"><img data-build="thumb" src="semi/semipriv.webp" alt="{{rooms.semi}} 3"></button>
+                <button type="button" aria-pressed="false" data-full="semi/semi"><img data-build="thumb" src="semi/semi.webp" alt="{{rooms.semi}} 4"></button>
+                <button type="button" aria-pressed="false" data-full="semi/semi3"><img data-build="thumb" src="semi/semi3.webp" alt="{{rooms.semi}} 5"></button>
+            </div>
+            <p>{{rooms.semi_t}}</p><a class="btn" href="#reservar" data-book-room="semi">{{rooms.book}} {{rooms.semi}}</a>
+        </article>
+        <article class="cuarto" id="dorm" role="tabpanel" aria-labelledby="tab-dorm">
+            <img data-build class="gr" src="dorm/dormport1.webp" alt="{{rooms.dorm}}" sizes="(max-width: 820px) 100vw, 58vw">
+            <p>{{rooms.dorm_t}}</p><a class="btn" href="#reservar" data-book-room="dorm">{{rooms.book}} {{rooms.dorm}}</a>
+        </article>
+        <p class="nota">{{rooms.note}}</p>
+    </div>
+</section>
+
+<!-- Amanecer: tours -->
+<section class="dia" id="explorar" aria-labelledby="t-dia">
+    <svg class="ola" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V40Q1320 90 1200 46T960 46T720 46T480 46T240 46T0 46Z" fill="#002730"/></svg>
+    <svg class="quetzal" viewBox="-6 -90 500 360" aria-hidden="true"><use href="#quetzal"/></svg>
+    <div class="ancho dia-in">
+        <div class="dia-t">
+            <h2 id="t-dia">{{tours.title}}</h2><p>{{tours.text}}</p>
+            <p class="qeqchi">{{tours.meaning}}</p>
+            <a class="btn btn-n" href="#" data-whatsapp="tours">{{tours.cta}}</a>
+            <img data-build src="front/portal3.webp" alt="{{tours.alt}}" sizes="(max-width: 820px) 100vw, 42vw">
+        </div>
+        <ul class="pozas">
+            <li><h3>{{tours.a}}</h3><p>{{tours.a_t}}</p></li>
+            <li><h3>{{tours.b}}</h3><p>{{tours.b_t}}</p></li>
+            <li><h3>{{tours.c}}</h3><p>{{tours.c_t}}</p></li>
+            <li><h3>{{tours.d}}</h3><p>{{tours.d_t}}</p></li>
+        </ul>
+    </div>
+</section>
+
+<!-- Tarde: fotos -->
+<section class="tarde" id="fotos" aria-labelledby="t-tarde">
+    <div class="ancho"><h2 id="t-tarde">{{photos.title}}</h2></div>
+    <svg class="ramo" viewBox="0 0 340 240" aria-hidden="true"><use href="#hj" transform="translate(150 190) rotate(-72) scale(.9)"/><use href="#hj" transform="translate(190 190) rotate(58)"/><use href="#hj" transform="translate(170 190) rotate(-16) scale(.9)"/><use href="#heli" transform="translate(228 190) rotate(200) scale(.5)"/><use href="#monja" transform="translate(150 140) rotate(-10) scale(.95)"/><use href="#f" transform="translate(234 176) scale(.95)"/><use href="#f" transform="translate(72 190) rotate(30) scale(.75)"/></svg>
+    <ul class="fotos">
+        <li class="g22"><button type="button" data-lightbox aria-label="{{photos.zoom}}: {{photos.p1}}"><img data-build src="front/PoolFull.webp" alt="{{photos.p1}}" sizes="(max-width: 820px) 100vw, 50vw"></button></li>
+        <li class="g12"><button type="button" data-lightbox aria-label="{{photos.zoom}}: {{photos.p2}}"><img data-build src="front/poolup.webp" alt="{{photos.p2}}" sizes="(max-width: 820px) 50vw, 25vw"></button></li>
+        <li><button type="button" data-lightbox aria-label="{{photos.zoom}}: {{photos.p3}}"><img data-build src="front/restaurant.webp" alt="{{photos.p3}}" sizes="(max-width: 820px) 50vw, 25vw"></button></li>
+        <li><button type="button" data-lightbox aria-label="{{photos.zoom}}: {{photos.p4}}"><img data-build src="front/Girls.webp" alt="{{photos.p4}}" sizes="(max-width: 820px) 50vw, 25vw"></button></li>
+        <li class="g12"><button type="button" data-lightbox aria-label="{{photos.zoom}}: {{photos.p5}}"><img data-build src="front/marie6.webp" alt="{{photos.p5}}" sizes="(max-width: 820px) 50vw, 25vw"></button></li>
+        <li class="g21"><button type="button" data-lightbox aria-label="{{photos.zoom}}: {{photos.p6}}"><img data-build src="front/marie2.webp" alt="{{photos.p6}}" sizes="(max-width: 820px) 100vw, 50vw"></button></li>
+        <li class="g12"><button type="button" data-lightbox aria-label="{{photos.zoom}}: {{photos.p7}}"><img data-build src="front/EatHomies.webp" alt="{{photos.p7}}" sizes="(max-width: 820px) 50vw, 25vw"></button></li>
+        <li><button type="button" data-lightbox aria-label="{{photos.zoom}}: {{photos.p8}}"><img data-build src="front/tequila-sunrise.webp" alt="{{photos.p8}}" sizes="(max-width: 820px) 50vw, 25vw"></button></li>
+        <li><button type="button" data-lightbox aria-label="{{photos.zoom}}: {{photos.p9}}"><img data-build src="front/marie.webp" alt="{{photos.p9}}" sizes="(max-width: 820px) 50vw, 25vw"></button></li>
+    </ul>
+</section>
+
+<!-- El tucán cuenta: opiniones -->
+<section class="tucan-sec" id="opiniones" aria-labelledby="t-rev">
+    <div class="ancho habla">
+        <svg class="habla-t" viewBox="-70 310 330 450" aria-hidden="true"><path d="M-40 628Q120 590 250 600" fill="none" stroke="#6b4528" stroke-width="26" stroke-linecap="round"/><use href="#tucan"/><use href="#monja" transform="translate(236 604) scale(.62)"/><use href="#f" transform="translate(-30 628) scale(.7)"/></svg>
+        <div>
+            <h2 id="t-rev">{{rev.title}}</h2>
+            <div class="globo" data-quotes aria-live="polite">
+                <figure><blockquote>{{rev.q1}}</blockquote><figcaption>{{rev.w1}}</figcaption></figure>
+                <figure><blockquote>{{rev.q2}}</blockquote><figcaption>{{rev.w2}}</figcaption></figure>
+                <figure><blockquote>{{rev.q3}}</blockquote><figcaption>{{rev.w3}}</figcaption></figure>
+                <div class="flechas"><button type="button" data-q="-1" aria-label="{{a11y.prevq}}">←</button><button type="button" data-q="1" aria-label="{{a11y.nextq}}">→</button></div>
+            </div>
+            <p class="nota9"><strong>{{rev.score}}</strong> <a href="{{rev.url}}" target="_blank" rel="noopener">{{rev.link}}</a> {{rev.note}}</p>
+        </div>
+    </div>
+</section>
+
+<!-- Mapa -->
+<section class="mapa-sec" id="mapa-seccion" aria-labelledby="t-mapa">
+    <div class="mapa-caja">
+        <div class="mapa-t"><h2 id="t-mapa">{{map.title}}</h2><p>{{map.text}}</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Hostal+El+Portal+de+Semuc+Champey" target="_blank" rel="noopener">{{map.google}}</a></div>
+        {{>mapa}}
+        <aside class="ficha" id="ficha" aria-live="polite"></aside>
+    </div>
+    <div class="camino" aria-hidden="true">{{>camioneta}}</div>
+    <dl class="ancho datos">
+        <div><dt>{{info.a}}</dt><dd>{{info.a_t}}</dd></div><div><dt>{{info.b}}</dt><dd>{{info.b_t}}</dd></div><div><dt>{{info.c}}</dt><dd>{{info.c_t}}</dd></div>
+    </dl>
+</section>
+</main>
+
+<div class="huipil" aria-hidden="true"></div>
+<footer class="pie" id="contacto">
+    <svg class="pie-mono" viewBox="490 92 180 340"><g class="mono" data-mono role="button" tabindex="0" aria-label="{{a11y.monkey}}"><rect x="505" y="100" width="155" height="335" fill="transparent"/><use href="#mono"/></g></svg>
+    <div class="ancho pie-in">
+        <h2>{{foot.title}}</h2>
+        <a class="btn" href="#" data-whatsapp="general">{{foot.cta}}</a>
+        <address>
+            <p><a href="#" data-whatsapp="info">+502 4091-7878</a> {{foot.office}}<br><a href="#" data-whatsapp="info-alt">+502 5319-6848</a> {{foot.mobile}}<br><a href="mailto:admonelportaldechampey@gmail.com">admonelportaldechampey@gmail.com</a></p>
+            <p><a href="https://www.instagram.com/hostalelportaldechampey/" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.facebook.com/ElPortalDeSemucChampey/" target="_blank" rel="noopener">Facebook</a></p>
+            <p>Semuc Champey, Lanquín<br>Alta Verapaz, Guatemala</p>
+            <img src="{{base}}assets/branding/logoportal.webp" alt="Hostal El Portal de Champey" width="283" height="240" loading="lazy">
+        </address>
+        <p class="legal">© {{year}} Hostal El Portal. {{foot.rights}} KAWOQ</p>
+    </div>
+    {{>jardin}}
+</footer>
+
+<a class="btn fija" href="#reservar" data-sticky>{{nav.book}}</a>
+
+<dialog class="visor" data-dialog aria-label="{{a11y.viewer}}">
+    <button type="button" data-close aria-label="{{a11y.close}}">×</button>
+    <figure><img data-img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><figcaption data-cap></figcaption></figure>
+    <button type="button" data-prev aria-label="{{a11y.prev}}">←</button><button type="button" data-next aria-label="{{a11y.next}}">→</button>
+</dialog>
+<script>window.SITE = {{json:js}};</script>
+<script src="{{base}}script.js?v={{version}}" defer></script>
+</body>
+</html>

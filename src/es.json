@@ -1,0 +1,173 @@
+{
+  "lang": "es",
+  "locale": "es_GT",
+  "alt_locale": "en_US",
+  "url": "https://elportalsemuc.com/",
+  "other_url": "en/",
+  "other_lang": "en",
+  "other_label": "EN",
+  "other_aria": "English version",
+  "meta": {
+    "title": "Hostal El Portal, a 2 minutos de Semuc Champey",
+    "description": "Hostal junto al río Cahabón, a 2 minutos a pie de Semuc Champey, Guatemala. Cabañas, dormitorio, piscina, restaurante y tours. Reserva por WhatsApp.",
+    "og": "Duerme en la selva. Amanece en Semuc."
+  },
+  "a11y": {
+    "skip": "Saltar al contenido",
+    "nav": "Principal",
+    "home": "El Portal, inicio",
+    "menu": "Menú",
+    "close": "Cerrar",
+    "prev": "Foto anterior",
+    "next": "Foto siguiente",
+    "viewer": "Visor de fotos",
+    "photos": "Más fotos",
+    "prevq": "Opinión anterior",
+    "nextq": "Opinión siguiente",
+    "monkey": "Columpiar al mono"
+  },
+  "nav": {
+    "rooms": "Dormir",
+    "tours": "Explorar",
+    "photos": "Fotos",
+    "map": "Cómo llegar",
+    "book": "Reservar"
+  },
+  "hero": {
+    "title": "Duerme en la selva. Amanece en Semuc.",
+    "text": "Hostal junto al río Cahabón, a dos minutos a pie de las pozas. Desde Q95 la noche.",
+    "cta": "Ver fechas",
+    "art": "Las pozas de Semuc Champey dentro de un aro naranja, con un tucán y un mono"
+  },
+  "book": {
+    "title": "¿Cuándo vienes?",
+    "arrival": "Llegada",
+    "departure": "Salida",
+    "guests": "Personas",
+    "room": "Habitación",
+    "any": "Aún no sé",
+    "submit": "Preguntar por WhatsApp",
+    "note": "Se abre WhatsApp con tu mensaje escrito. Confirmas con el hostal, sin pagar en línea."
+  },
+  "rooms": {
+    "title": "Duerme en la selva",
+    "text": "Cabañas de madera entre los árboles, con el río de fondo.",
+    "night": "la noche",
+    "book": "Reservar",
+    "note": "Precios por noche desde, en quetzales. Pueden cambiar según la temporada.",
+    "suite": "Suite Privada",
+    "suite_t": "Cama queen, ventilador de techo, baño propio y una terraza que mira a la selva.",
+    "semi": "Semi-Privada",
+    "semi_t": "Cama doble, ventilador y vista al jardín. El baño es compartido.",
+    "dorm": "Dormitorio",
+    "dorm_t": "Tu propia cama, baño compartido y gente con quien salir mañana."
+  },
+  "tours": {
+    "title": "Amanece en Semuc",
+    "text": "Desde la cabaña caminas dos minutos y estás en la entrada. Los tours te los organizamos desde el hostal.",
+    "cta": "Preguntar por los tours",
+    "alt": "Dos viajeros en el mirador de Semuc Champey",
+    "a": "Las pozas y el mirador",
+    "a_t": "Primero la vista desde arriba. Después, al agua.",
+    "b": "La cueva de K'an Ba",
+    "b_t": "Se recorre nadando, con una vela en la mano.",
+    "c": "Tubing en el Cahabón",
+    "c_t": "Río abajo, sentado en un neumático.",
+    "d": "El viaje desde Lanquín",
+    "d_t": "Te ayudamos con el traslado, de ida y de vuelta.",
+    "meaning": "En q'eqchi', Semuc Champey quiere decir “donde el río se esconde bajo las piedras”."
+  },
+  "photos": {
+    "title": "Y por la tarde, piscina",
+    "zoom": "Ampliar",
+    "p1": "La piscina y el restaurante",
+    "p2": "La piscina junto al río",
+    "p3": "Comiendo en el restaurante",
+    "p4": "Tarde en la piscina",
+    "p5": "El Cahabón desde el balcón",
+    "p6": "Entre palmeras",
+    "p7": "Tragos en la terraza",
+    "p8": "Un trago en el agua",
+    "p9": "La hamaca"
+  },
+  "rev": {
+    "title": "Dicen los que ya vinieron",
+    "score": "Ubicación: 9,4 de 10 en Hostelworld",
+    "link": "Ver las 160 opiniones (7,7 en general)",
+    "url": "https://www.hostelworld.com/es/albergues/p/275521/hostal-el-portal/",
+    "note": "",
+    "q1": "Es un lugar maravilloso para descansar, limpio y muy muy acogedor. Todo el staff te recibe con cariño.",
+    "w1": "Huésped de Colombia, diciembre de 2025",
+    "q2": "Ubicado a dos minutos del ingreso a Semuc, muy cómodo. [...] En general es un lindo lugar.",
+    "w2": "Antonella, Argentina, abril de 2026",
+    "q3": "Buen alojamiento y muy bien ubicado para ir a Semuc Champey, es tranquilo [...] La atención de la gente es excelente.",
+    "w3": "Sebastián S., Colombia, marzo de 2025"
+  },
+  "map": {
+    "title": "Todo queda a un paseo",
+    "text": "Toca el mapa para ver qué hay cerca.",
+    "aria": "Mapa ilustrado de los alrededores",
+    "road": "a Lanquín, 9 km",
+    "google": "Abrir en Google Maps"
+  },
+  "info": {
+    "a": "Cómo llegar",
+    "a_t": "Son 9 km de terracería desde Lanquín. Escríbenos y coordinamos tu traslado.",
+    "b": "Horarios",
+    "b_t": "Entras desde las 13:00 y sales hasta las 11:00.",
+    "c": "En la mochila",
+    "c_t": "Repelente, linterna y sandalias que se puedan mojar."
+  },
+  "foot": {
+    "title": "Nos vemos en la selva",
+    "cta": "Reservar por WhatsApp",
+    "office": "Oficina",
+    "mobile": "Celular",
+    "rights": "Todos los derechos reservados."
+  },
+  "js": {
+    "errArrival": "Elige tu fecha de llegada.",
+    "errDeparture": "La salida debe ser después de la llegada.",
+    "nights1": "1 noche",
+    "nightsN": "{n} noches",
+    "scale": "Mapa ilustrado, sin escala.",
+    "wa": {
+      "general": "Hola, quiero reservar en Hostal El Portal.",
+      "info": "Hola, quiero información sobre Hostal El Portal.",
+      "tours": "Hola, quiero información sobre los tours de Hostal El Portal.",
+      "intro": "Hola, quiero consultar disponibilidad en Hostal El Portal:",
+      "room": "Habitación",
+      "arrival": "Llegada",
+      "departure": "Salida",
+      "guests": "Personas",
+      "any": "Me pueden recomendar"
+    },
+    "rooms": {
+      "suite": "Suite Privada",
+      "semi": "Semi-Privada",
+      "dorm": "Dormitorio"
+    },
+    "map": [
+      [
+        "El Portal",
+        "Cabañas, piscina y restaurante junto al río. Aquí duermes."
+      ],
+      [
+        "Las pozas",
+        "Semuc Champey, a dos minutos caminando desde tu cabaña."
+      ],
+      [
+        "Cueva de K'an Ba",
+        "Se recorre nadando, con una vela. A cinco minutos."
+      ],
+      [
+        "Tubing",
+        "Río abajo en un neumático. Lo organizamos desde el hostal."
+      ],
+      [
+        "El mirador",
+        "La vista de todas las pozas desde arriba."
+      ]
+    ]
+  }
+}
