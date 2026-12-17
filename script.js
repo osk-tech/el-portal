@@ -20,35 +20,20 @@ function buildWaLink(key) {
     return `${WA_CONFIG.base}/${number}?text=${encodeURIComponent(msg)}`;
 }
 
-/* ── Orientación de imágenes responsive ── */
-(function () {
-    const responsiveImages = document.querySelectorAll('img[width][height]');
-
-    responsiveImages.forEach((img) => {
-        const width = Number(img.getAttribute('width'));
-        const height = Number(img.getAttribute('height'));
-
-        if (!width || !height) {
-            return;
-        }
-
-        if (height > width) {
-            img.dataset.orientation = 'portrait';
-            return;
-        }
-
-        if (width > height) {
-            img.dataset.orientation = 'landscape';
-            return;
-        }
-
-        img.dataset.orientation = 'square';
-    });
-})();
-
 document.querySelectorAll('[data-whatsapp]').forEach((el) => {
     el.setAttribute('href', buildWaLink(el.dataset.whatsapp));
+    el.target = '_blank';
+    el.rel = 'noopener';
 });
+
+/* ── Navbar compacta al hacer scroll ── */
+const navbar = document.querySelector('.navbar');
+if (navbar) {
+    const syncNavbar = () => navbar.classList.toggle('scrolled', window.scrollY > 40);
+    window.addEventListener('scroll', syncNavbar, { passive: true });
+    syncNavbar();
+}
+
 /* ── Menú Móvil ── */
 const menuToggle = document.querySelector('.menu-toggle');
 const navLinks = document.querySelector('.nav-links');
@@ -91,319 +76,245 @@ if (menuToggle && navLinks && navBackdrop) {
     navBackdrop.addEventListener('click', closeMenu);
 
     window.addEventListener('resize', () => {
-        if (window.innerWidth > 768) {
+        if (window.innerWidth > 992 && menuToggle.classList.contains('active')) {
             closeMenu();
         }
     });
 }
 
-/* ── Carrusel base (compartido por Hero y Galería) ── */
-function createFadeCarousel({ slides, autoplayBtn, intervalMs = 5000 }) {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (slides.length < 2) {
-        if (autoplayBtn) autoplayBtn.style.display = 'none';
-        return;
-    }
-
-    let current = 0;
-    let intervalId = 0;
-    let isPlaying = !prefersReducedMotion;
-
-    function showSlide(index) {
-        slides[current].classList.remove('is-active');
-        current = index;
-        slides[current].classList.add('is-active');
-    }
-
-    function startAutoplay() {
-        if (prefersReducedMotion) return;
-        intervalId = window.setInterval(() => {
-            showSlide((current + 1) % slides.length);
-        }, intervalMs);
-    }
-
-    function stopAutoplay() {
-        window.clearInterval(intervalId);
-    }
-
-    function toggleAutoplay() {
-        isPlaying = !isPlaying;
-        if (isPlaying) {
-            startAutoplay();
-        } else {
-            stopAutoplay();
-        }
-        if (autoplayBtn) {
-            autoplayBtn.setAttribute('aria-label', isPlaying ? 'Pausar carrusel' : 'Reproducir carrusel');
-            autoplayBtn.setAttribute('aria-pressed', String(isPlaying));
-        }
-    }
-
-    if (autoplayBtn) {
-        autoplayBtn.addEventListener('click', toggleAutoplay);
-        autoplayBtn.setAttribute('aria-label', isPlaying ? 'Pausar carrusel' : 'Reproducir carrusel');
-        autoplayBtn.setAttribute('aria-pressed', String(isPlaying));
-    }
-
-    document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-            stopAutoplay();
-            return;
-        }
-        if (isPlaying) {
-            stopAutoplay();
-            startAutoplay();
-        }
-    });
-
-    if (isPlaying) startAutoplay();
-}
-
-/* ── Hero Background Carousel ── */
-createFadeCarousel({
-    slides: Array.from(document.querySelectorAll('.hero-slide')),
-    autoplayBtn: document.querySelector('.hero-autoplay-btn')
-});
-
-/* ── Carrusel de Galería ──
- * El JS solo decide el ÍNDICE; el TAMAÑO de cada slide (ancho, alto,
- * cuántos por vista) lo decide exclusivamente el CSS, vía la variable
- * --slides-per-view y los media queries en style.css. El JS mide el
- * ancho real ya renderizado (getBoundingClientRect + gap) para mover
- * el track en píxeles exactos, así nunca se desincroniza con el CSS.
+/* ── Hero: carrusel de fondo ──
+ * Solo la primera foto viene en el HTML; cada una de las demás se descarga
+ * justo antes de mostrarse, para no cargar las 12 al abrir la página.
  */
 (function () {
-    const track = document.querySelector('.carousel-track');
-    const slides = Array.from(document.querySelectorAll('.carousel-slide'));
-    const btnPrev = document.querySelector('.carousel-btn--prev');
-    const btnNext = document.querySelector('.carousel-btn--next');
-    const dotsWrap = document.querySelector('.carousel-dots');
+    const slides = Array.from(document.querySelectorAll('.hero-slide'));
+    const btn = document.querySelector('.hero-autoplay-btn');
+    if (slides.length < 2 || !btn) return;
 
-    if (!track || !btnPrev || !btnNext || !dotsWrap || slides.length === 0) {
-        return;
-    }
+    const INTERVAL_MS = 6000;
+    let current = 0;
+    let timer = 0;
+    let isPlaying = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let currentIndex = 0;
-    let slidesPerView = 1;
-
-    // Lee --slides-per-view directamente del CSS (una sola fuente de verdad).
-    function readSlidesPerView() {
-        const raw = getComputedStyle(slides[0]).getPropertyValue('--slides-per-view');
-        const parsed = parseInt(raw, 10);
-        return Number.isFinite(parsed) && parsed > 0 ? parsed : 1;
-    }
-
-    // Mide el ancho real renderizado de un slide + el gap real del track.
-    // Así el desplazamiento coincide exactamente con lo que el CSS dibujó,
-    // sin tener que duplicar el cálculo de flex-basis aquí.
-    function measureStep() {
-        const slideWidth = slides[0].getBoundingClientRect().width;
-        const gap = parseFloat(getComputedStyle(track).gap) || 0;
-        return slideWidth + gap;
-    }
-
-    function goTo(index) {
-        const maxIndex = Math.max(0, slides.length - slidesPerView);
-        currentIndex = Math.min(Math.max(index, 0), maxIndex);
-
-        const step = measureStep();
-        track.style.transform = `translate3d(${-(currentIndex * step)}px, 0, 0)`;
-
-        updateDots();
-        updateButtons();
-    }
-
-    function nextSlide() {
-        const maxIndex = Math.max(0, slides.length - slidesPerView);
-        if (currentIndex < maxIndex) {
-            goTo(currentIndex + 1);
-        } else if (maxIndex > 0) {
-            goTo(0);
+    function load(slide) {
+        if (slide.dataset.src) {
+            slide.srcset = slide.dataset.srcset;
+            slide.src = slide.dataset.src;
+            delete slide.dataset.src;
         }
+        return slide.decode();
     }
 
-    function prevSlide() {
-        if (currentIndex > 0) {
-            goTo(currentIndex - 1);
-        } else {
-            goTo(Math.max(0, slides.length - slidesPerView));
+    function schedule() {
+        window.clearTimeout(timer);
+        if (isPlaying && !document.hidden) timer = window.setTimeout(advance, INTERVAL_MS);
+    }
+
+    async function advance() {
+        const next = (current + 1) % slides.length;
+        try {
+            await load(slides[next]);
+        } catch {
+            schedule();
+            return;
         }
+        if (!isPlaying || document.hidden) return;
+        slides[current].classList.remove('is-active');
+        slides[next].classList.add('is-active');
+        current = next;
+        schedule();
     }
 
-    function buildDots() {
-        dotsWrap.innerHTML = '';
-        const totalDots = Math.ceil(slides.length / slidesPerView);
-
-        for (let i = 0; i < totalDots; i++) {
-            const dot = document.createElement('button');
-            dot.classList.add('carousel-dot');
-            if (i === Math.floor(currentIndex / slidesPerView)) {
-                dot.classList.add('active');
-            }
-            dot.setAttribute('aria-label', `Ir a grupo ${i + 1}`);
-            dot.addEventListener('click', () => goTo(i * slidesPerView));
-            dotsWrap.appendChild(dot);
-        }
+    function syncButton() {
+        btn.classList.toggle('is-paused', !isPlaying);
+        btn.setAttribute('aria-label', isPlaying ? 'Pausar carrusel' : 'Reproducir carrusel');
     }
 
-    function updateDots() {
-        const dots = document.querySelectorAll('.carousel-dot');
-        const activeDotIndex = Math.floor(currentIndex / slidesPerView);
-        dots.forEach((dot, i) => dot.classList.toggle('active', i === activeDotIndex));
-    }
-
-    function updateButtons() {
-        const maxIndex = Math.max(0, slides.length - slidesPerView);
-        btnPrev.disabled = currentIndex === 0;
-        btnNext.disabled = currentIndex >= maxIndex;
-    }
-
-    // Swipe táctil
-    let touchStartX = 0;
-    track.addEventListener('touchstart', (e) => {
-        touchStartX = e.changedTouches[0].clientX;
-    }, { passive: true });
-
-    track.addEventListener('touchend', (e) => {
-        const diff = touchStartX - e.changedTouches[0].clientX;
-        if (Math.abs(diff) > 50) {
-            diff > 0 ? nextSlide() : prevSlide();
-        }
+    btn.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        syncButton();
+        schedule();
     });
+    document.addEventListener('visibilitychange', schedule);
 
-    btnPrev.addEventListener('click', prevSlide);
-    btnNext.addEventListener('click', nextSlide);
-
-    // Autoplay con pausa en hover
-    let autoPlayInterval = null;
-    let isAutoPlaying = true;
-
-    function startAutoPlay() {
-        stopAutoPlay();
-        autoPlayInterval = setInterval(() => {
-            if (isAutoPlaying) nextSlide();
-        }, 5000);
-    }
-
-    function stopAutoPlay() {
-        if (autoPlayInterval) {
-            clearInterval(autoPlayInterval);
-            autoPlayInterval = null;
-        }
-    }
-
-    const carouselWrapper = document.querySelector('.carousel-wrapper');
-    if (carouselWrapper) {
-        carouselWrapper.addEventListener('mouseenter', () => isAutoPlaying && stopAutoPlay());
-        carouselWrapper.addEventListener('mouseleave', () => isAutoPlaying && startAutoPlay());
-    }
-
-    // Recalcular solo cuando --slides-per-view cambie de verdad
-    // (el CSS ya decidió el ancho; aquí solo reajustamos índice/dots/transform).
-    let resizeTimeout;
-    window.addEventListener('resize', () => {
-        clearTimeout(resizeTimeout);
-        resizeTimeout = setTimeout(() => {
-            const newPerView = readSlidesPerView();
-            if (newPerView !== slidesPerView) {
-                slidesPerView = newPerView;
-                buildDots();
-                goTo(0);
-            } else {
-                goTo(currentIndex);
-            }
-        }, 150);
-    });
-
-    function initCarousel() {
-        slidesPerView = readSlidesPerView();
-        buildDots();
-        goTo(0);
-        startAutoPlay();
-    }
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initCarousel);
-    } else {
-        initCarousel();
-    }
+    syncButton();
+    schedule();
 })();
 
-/* ── Lightbox ── */
+/* ── Lightbox ──
+ * Trabaja sobre una lista de fotos { src, caption }: la galería completa
+ * o solo las fotos de una habitación.
+ */
 const lightbox = document.getElementById('lightbox');
 const lbImg = document.getElementById('lightbox-img');
 const lbCap = document.getElementById('lightbox-caption');
-const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
 const lightboxCloseBtn = document.querySelector('.lightbox-close');
 const lightboxPrevBtn = document.querySelector('.lightbox-prev');
 const lightboxNextBtn = document.querySelector('.lightbox-next');
+let lbPhotos = [];
 let lbCurrent = 0;
 let lastFocusedElement = null;
 
-function syncLightbox(index) {
-    lbCurrent = index;
-    const img = galleryItems[index].querySelector('img');
-    const caption = galleryItems[index].querySelector('.gallery-overlay span');
-    lbImg.src = img.src;
-    lbImg.alt = img.alt;
-    lbCap.textContent = caption ? caption.textContent : '';
-}
+function showPhoto(index) {
+    const total = lbPhotos.length;
+    lbCurrent = (index + total) % total;
+    const { src, caption } = lbPhotos[lbCurrent];
+    lbImg.src = src;
+    lbImg.alt = caption;
+    lbCap.textContent = total > 1 ? `${caption} · ${lbCurrent + 1} / ${total}` : caption;
 
-const prefetchedSrcs = new Set();
-
-function preloadAdjacent(index) {
-    const prevIndex = (index - 1 + galleryItems.length) % galleryItems.length;
-    const nextIndex = (index + 1) % galleryItems.length;
-    [prevIndex, nextIndex].forEach((i) => {
-        if (i !== index) {
-            const img = galleryItems[i].querySelector('img');
-            if (img && !prefetchedSrcs.has(img.src)) {
-                prefetchedSrcs.add(img.src);
-                const link = document.createElement('link');
-                link.rel = 'prefetch';
-                link.as = 'image';
-                link.href = img.src;
-                document.head.appendChild(link);
-            }
-        }
-    });
-}
-
-function openLightbox(index) {
-    if (!lightbox.classList.contains('is-open')) {
-        lastFocusedElement = document.activeElement;
+    if (total > 1) {
+        [lbCurrent - 1, lbCurrent + 1].forEach((i) => {
+            new Image().src = lbPhotos[(i + total) % total].src;
+        });
     }
+}
 
-    syncLightbox(index);
+function openLightbox(photos, index) {
+    lastFocusedElement = document.activeElement;
+    lbPhotos = photos;
+    lightboxPrevBtn.hidden = lightboxNextBtn.hidden = photos.length < 2;
+    showPhoto(index);
     lightbox.classList.add('is-open');
     document.body.classList.add('scroll-lock');
     lightboxCloseBtn.focus();
-    preloadAdjacent(index);
 }
 
 function closeLightbox() {
     lightbox.classList.remove('is-open');
     document.body.classList.remove('scroll-lock');
     if (lastFocusedElement instanceof HTMLElement) {
-        lastFocusedElement.focus();
+        lastFocusedElement.focus({ preventScroll: true });
     }
 }
 
 function lbNavigate(dir) {
-    lbCurrent = (lbCurrent + dir + galleryItems.length) % galleryItems.length;
-    syncLightbox(lbCurrent);
-    preloadAdjacent(lbCurrent);
+    if (lbPhotos.length > 1) showPhoto(lbCurrent + dir);
 }
 
-galleryItems.forEach((item, i) => {
-    item.addEventListener('click', () => openLightbox(i));
-    item.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            openLightbox(i);
+/* ── Galería: filtros y mosaico justificado ── */
+(function () {
+    const INITIAL_COUNT = 10;
+    const grid = document.querySelector('.gallery-grid');
+    const moreBtn = document.querySelector('.gallery-more');
+    const filters = Array.from(document.querySelectorAll('.gallery-filter'));
+    const items = Array.from(document.querySelectorAll('.gallery-item'));
+    if (!grid || !moreBtn || items.length === 0) return;
+
+    const ratioOf = (item) => Number(item.style.getPropertyValue('--ratio'));
+    let category = 'all';
+    let expanded = false;
+    let layoutWidth = 0;
+
+    const matching = () => items.filter((item) => category === 'all' || item.dataset.category === category);
+
+    // Reparte las fotos en filas completas con la altura más cercana a
+    // --row-height (programación dinámica: best[i] = mejor reparto de las i primeras).
+    function layout() {
+        const width = grid.clientWidth;
+        if (!width) return;
+        layoutWidth = width;
+
+        const style = getComputedStyle(grid);
+        const target = parseFloat(style.getPropertyValue('--row-height'));
+        const gap = parseFloat(style.columnGap) || 0;
+        const visible = items.filter((item) => !item.hidden);
+        const best = [{ cost: 0 }];
+
+        for (let end = 1; end <= visible.length; end++) {
+            let ratioSum = 0;
+            best[end] = { cost: Infinity };
+            for (let start = end - 1; start >= 0; start--) {
+                ratioSum += ratioOf(visible[start]);
+                const height = (width - gap * (end - start - 1)) / ratioSum;
+                const cost = best[start].cost + Math.log(height / target) ** 2;
+                if (cost < best[end].cost) best[end] = { cost, start, height };
+                if (height < target / 3) break;
+            }
         }
+
+        for (let end = visible.length; end > 0; end = best[end].start) {
+            const { start, height } = best[end];
+            visible.slice(start, end).forEach((item) => {
+                // Se resta una fracción para que el redondeo no salte de fila
+                const itemWidth = ratioOf(item) * height - 0.05;
+                item.style.setProperty('--w', `${itemWidth}px`);
+                item.querySelector('img').sizes = `${Math.ceil(itemWidth)}px`;
+            });
+        }
+        grid.classList.add('is-justified');
+    }
+
+    function render() {
+        const matches = matching();
+        const collapsible = category === 'all' && matches.length > INITIAL_COUNT;
+        const shown = new Set(collapsible && !expanded ? matches.slice(0, INITIAL_COUNT) : matches);
+
+        items.forEach((item) => { item.hidden = !shown.has(item); });
+        filters.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.filter === category)));
+        moreBtn.hidden = !collapsible;
+        moreBtn.setAttribute('aria-expanded', String(expanded));
+        moreBtn.textContent = expanded ? 'Ver menos' : `Ver las ${matches.length} fotos`;
+        layout();
+    }
+
+    filters.forEach((btn) => btn.addEventListener('click', () => {
+        category = btn.dataset.filter;
+        expanded = false;
+        render();
+        btn.scrollIntoView({ block: 'nearest', inline: 'center' });
+    }));
+
+    moreBtn.addEventListener('click', () => {
+        expanded = !expanded;
+        render();
+        if (!expanded) document.getElementById('galeria').scrollIntoView();
     });
+
+    // El visor recorre todas las fotos del filtro activo, también las plegadas
+    items.forEach((item) => item.addEventListener('click', () => {
+        const matches = matching();
+        const photos = matches.map((el) => ({
+            src: el.dataset.full,
+            caption: el.querySelector('img').alt
+        }));
+        openLightbox(photos, matches.indexOf(item));
+    }));
+
+    new ResizeObserver(() => {
+        if (grid.clientWidth !== layoutWidth) layout();
+    }).observe(grid);
+
+    render();
+})();
+
+/* Fotos por habitación */
+document.querySelectorAll('.room-card').forEach((card) => {
+    const VISIBLE_THUMBS = 4;
+    const caption = card.querySelector('h3').textContent;
+    const main = card.querySelector('.room-image');
+    const thumbs = Array.from(card.querySelectorAll('.room-thumb'));
+    const srcs = thumbs.length ? thumbs.map((thumb) => thumb.dataset.src) : [main.dataset.full];
+    const photos = srcs.map((src) => ({ src, caption }));
+
+    main.addEventListener('click', () => openLightbox(photos, 0));
+    thumbs.forEach((thumb, i) => thumb.addEventListener('click', () => openLightbox(photos, i)));
+
+    if (thumbs.length > VISIBLE_THUMBS) {
+        thumbs[VISIBLE_THUMBS - 1].dataset.more = `+${thumbs.length - VISIBLE_THUMBS}`;
+    }
+});
+
+/* Deslizar con el dedo (un solo toque; dos dedos quedan para zoom) */
+let lbTouchX = null;
+lightbox.addEventListener('touchstart', (event) => {
+    lbTouchX = event.touches.length === 1 ? event.touches[0].clientX : null;
+}, { passive: true });
+lightbox.addEventListener('touchend', (event) => {
+    if (lbTouchX === null) return;
+    const diff = lbTouchX - event.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) lbNavigate(diff > 0 ? 1 : -1);
+    lbTouchX = null;
 });
 
 if (lightboxCloseBtn) {
@@ -440,7 +351,7 @@ document.addEventListener('keydown', (event) => {
     }
 
     if (event.key === 'Tab') {
-        const focusable = [lightboxCloseBtn, lightboxPrevBtn, lightboxNextBtn].filter(Boolean);
+        const focusable = [lightboxCloseBtn, lightboxPrevBtn, lightboxNextBtn].filter((btn) => btn && !btn.hidden);
         const currentIndex = focusable.indexOf(document.activeElement);
         const nextIndex = event.shiftKey
             ? (currentIndex <= 0 ? focusable.length - 1 : currentIndex - 1)
@@ -462,41 +373,9 @@ document.addEventListener('keydown', (event) => {
     }
 });
 
-/* ── Room Thumbnails → Lightbox ── */
-document.querySelectorAll('.room-thumb').forEach((thumb) => {
-    function openRoomPhoto() {
-        const src = thumb.dataset.src;
-        const idx = galleryItems.findIndex((item) => {
-            const img = item.querySelector('img');
-            return img && img.getAttribute('src') === src;
-        });
-        if (idx !== -1) {
-            openLightbox(idx);
-        } else {
-            if (!lightbox.classList.contains('is-open')) {
-                lastFocusedElement = document.activeElement;
-            }
-            lbCurrent = 0;
-            lbImg.src = src;
-            lbImg.alt = thumb.querySelector('img').alt;
-            lbCap.textContent = '';
-            lightbox.classList.add('is-open');
-            document.body.classList.add('scroll-lock');
-            if (lightboxCloseBtn) lightboxCloseBtn.focus();
-        }
-    }
-    thumb.addEventListener('click', openRoomPhoto);
-    thumb.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openRoomPhoto();
-        }
-    });
-});
-
 /* ── Reveal on Scroll ── */
 const revealEls = document.querySelectorAll(
-    '.service-card, .room-card, ' +
+    '.service-highlight, .room-card, ' +
         '.experience-text, .experience-image, ' +
         '.contact-info, ' +
         '.section-title, .section-subtitle'
@@ -510,6 +389,6 @@ const revealObserver = new IntersectionObserver((entries, observer) => {
         entry.target.classList.add('visible');
         observer.unobserve(entry.target);
     });
-}, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+}, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
 
 revealEls.forEach((el) => revealObserver.observe(el));
