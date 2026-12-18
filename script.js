@@ -208,16 +208,26 @@ function lbNavigate(dir) {
 
     const matching = () => items.filter((item) => category === 'all' || item.dataset.category === category);
 
-    // Reparte las fotos en filas completas con la altura más cercana a
-    // --row-height (programación dinámica: best[i] = mejor reparto de las i primeras).
+    // Reparte las fotos en filas que llenan el ancho. Cada fila puede variar
+    // su altura hasta un 20 % respecto a --row-height; si con eso no basta,
+    // las fotos se recortan un poco. Se elige la combinación que menos recorta
+    // y menos se aleja de la altura ideal
+    // (programación dinámica: best[i] = mejor reparto de las i primeras).
+    const HEIGHT_FLEX = 1.2;
+    const MAX_CROP = 1.5;
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:absolute;visibility:hidden;height:var(--row-height)';
+    grid.appendChild(probe);
+
     function layout() {
-        const width = grid.clientWidth;
+        // Ancho exacto con decimales: clientWidth redondea y puede hacer que
+        // la última foto de una fila no quepa por una fracción de píxel
+        const width = grid.getBoundingClientRect().width;
         if (!width) return;
         layoutWidth = width;
 
-        const style = getComputedStyle(grid);
-        const target = parseFloat(style.getPropertyValue('--row-height'));
-        const gap = parseFloat(style.columnGap) || 0;
+        const target = probe.offsetHeight;
+        const gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
         const visible = items.filter((item) => !item.hidden);
         const best = [{ cost: 0 }];
 
@@ -226,20 +236,27 @@ function lbNavigate(dir) {
             best[end] = { cost: Infinity };
             for (let start = end - 1; start >= 0; start--) {
                 ratioSum += ratioOf(visible[start]);
-                const height = (width - gap * (end - start - 1)) / ratioSum;
-                const cost = best[start].cost + Math.log(height / target) ** 2;
-                if (cost < best[end].cost) best[end] = { cost, start, height };
-                if (height < target / 3) break;
+                const free = width - gap * (end - start - 1);
+                const ideal = free / ratioSum; // altura sin recorte
+                const height = Math.min(Math.max(ideal, target / HEIGHT_FLEX), target * HEIGHT_FLEX);
+                const crop = ideal / height;
+                const cost = best[start].cost
+                    + Math.log(height / target) ** 2
+                    + 3 * Math.log(crop) ** 2
+                    + (crop > MAX_CROP || crop < 1 / MAX_CROP ? 50 : 0);
+                if (cost < best[end].cost) best[end] = { cost, start, height, free, ratioSum };
+                if (ideal < target / 3) break;
             }
         }
 
         for (let end = visible.length; end > 0; end = best[end].start) {
-            const { start, height } = best[end];
+            const { start, height, free, ratioSum } = best[end];
             visible.slice(start, end).forEach((item) => {
                 // Se resta una fracción para que el redondeo no salte de fila
-                const itemWidth = ratioOf(item) * height - 0.05;
+                const itemWidth = (free * ratioOf(item)) / ratioSum - 0.05;
                 item.style.setProperty('--w', `${itemWidth}px`);
-                item.querySelector('img').sizes = `${Math.ceil(itemWidth)}px`;
+                item.style.setProperty('--h', `${height}px`);
+                item.querySelector('img').sizes = `${Math.ceil(Math.max(itemWidth, height * ratioOf(item)))}px`;
             });
         }
         grid.classList.add('is-justified');
@@ -281,8 +298,28 @@ function lbNavigate(dir) {
         openLightbox(photos, matches.indexOf(item));
     }));
 
+    // Aparición suave de cada foto al terminar de cargar
+    items.forEach((item) => {
+        const img = item.querySelector('img');
+        if (img.complete) return;
+        img.classList.add('is-loading');
+        const done = () => img.classList.remove('is-loading');
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+    });
+
+    // Quita el desvanecido de los filtros al llegar al final
+    const filterBar = document.querySelector('.gallery-filters');
+    if (filterBar) {
+        const syncFade = () => filterBar.classList.toggle('is-end',
+            filterBar.scrollLeft + filterBar.clientWidth >= filterBar.scrollWidth - 4);
+        filterBar.addEventListener('scroll', syncFade, { passive: true });
+        window.addEventListener('resize', syncFade);
+        syncFade();
+    }
+
     new ResizeObserver(() => {
-        if (grid.clientWidth !== layoutWidth) layout();
+        if (grid.getBoundingClientRect().width !== layoutWidth) layout();
     }).observe(grid);
 
     render();

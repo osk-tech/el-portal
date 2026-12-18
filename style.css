@@ -1172,12 +1172,12 @@ a {
 }
 
 /*
- * Mosaico justificado: cada foto conserva su proporción (--ratio) y todas las
- * filas llenan el ancho. script.js reparte las filas y fija --w en cada foto;
- * sin JS, flex-grow da un resultado parecido.
+ * Collage de filas parejas: todas las filas llenan el ancho con una altura
+ * cercana a --row-height. script.js elige qué fotos van juntas para recortar
+ * lo mínimo y fija --w y --h en cada una; sin JS, flex-grow da un resultado parecido.
  */
 .gallery-grid {
-    --row-height: 270px;
+    --row-height: 300px;
     --gap: 12px;
     display: flex;
     flex-wrap: wrap;
@@ -1192,13 +1192,15 @@ a {
     padding: 0;
     border: 0;
     border-radius: 10px;
-    background: var(--bg-elevated);
+    background: var(--tone, var(--bg-elevated));
     cursor: zoom-in;
     animation: galleryIn 0.45s ease both;
 }
 
 .gallery-grid.is-justified .gallery-item {
     flex: 0 0 var(--w);
+    aspect-ratio: auto;
+    height: var(--h);
 }
 
 .gallery-item[hidden],
@@ -1214,7 +1216,12 @@ a {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.6s ease;
+    transition: transform 0.6s ease, opacity 0.5s ease;
+}
+
+/* Mientras carga se ve el tono de la foto; luego aparece suavemente */
+.gallery-item img.is-loading {
+    opacity: 0;
 }
 
 .gallery-caption {
@@ -1735,7 +1742,7 @@ footer {
     }
 
     .gallery-grid {
-        --row-height: 220px;
+        --row-height: 230px;
         --gap: 10px;
     }
 
@@ -1862,7 +1869,7 @@ footer {
     }
 
     .gallery-grid {
-        --row-height: 165px;
+        --row-height: clamp(130px, 44vw, 190px);
         --gap: 6px;
     }
 
@@ -1879,6 +1886,14 @@ footer {
         padding: 4px 16px;
         overflow-x: auto;
         scrollbar-width: none;
+        /* Desvanecido en el borde: indica que hay más filtros al deslizar */
+        -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+        mask-image: linear-gradient(90deg, #000 85%, transparent);
+    }
+
+    .gallery-filters.is-end {
+        -webkit-mask-image: none;
+        mask-image: none;
     }
 
     .gallery-filters::-webkit-scrollbar {
