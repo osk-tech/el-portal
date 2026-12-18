@@ -1,16 +1,16 @@
-/* ── WhatsApp Centralizado ── */
+/* ── WhatsApp Centralizado ──
+ * Número de reservas y mensajes de los enlaces directos. Los botones de
+ * reserva (data-booking) abren el formulario de booking.js.
+ */
 const WA_CONFIG = {
     base: 'https://wa.me',
     defaultNumber: '50240917878',
     altNumber: '50253196848',
     messages: {
         general: 'Hola, quiero reservar en Hostal El Portal.',
+        'general-alt': 'Hola, quiero reservar en Hostal El Portal.',
         'info-oficina': 'Hola, quiero más información sobre Hostal El Portal.',
-        'info-celular': 'Hola, quiero más información sobre Hostal El Portal.',
-        suite: 'Hola, quiero reservar la Suite Privada en Hostal El Portal.',
-        semi: 'Hola, quiero reservar la habitación Semi-Privada en Hostal El Portal.',
-        dorm: 'Hola, quiero reservar el Dormitorio en Hostal El Portal.',
-        'general-alt': 'Hola, quiero reservar en Hostal El Portal.'
+        'info-celular': 'Hola, quiero más información sobre Hostal El Portal.'
     }
 };
 
